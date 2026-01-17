@@ -21,11 +21,16 @@ class ErrorBoundary extends React.Component {
     render() {
         if(this.state.hasError) {
             return (
-                <div>
-                    <h2>Opps, ha ocurrido un error</h2>
-                    <p>Intentalo nuevamente</p>
-                    {this.state.error && <p style={{ color: 'red' }}>{this.state.error.message}</p>}
-                    <button onClick={this.handleRetry} aria-label='Reintentar'>Reintentar</button>
+                <div className='min-h-screen bg-gradient-to-r from-white to-red-200 py-24 flex flex-col justify-center items-center'>
+                    <h1 className='text-3xl sm:text-5xl font-bold text-center font-mono text-gray-800'>Opps, ha ocurrido un error</h1>
+                    <p className='text-xl font-semibold text-gray-600'>Intentalo nuevamente</p>
+                    {this.state.error && <p className='text-3xl sm:text-5xl font-bold text-center font-mono text-red-400'>{this.state.error.message}</p>}
+                    <button 
+                        onClick={this.handleRetry} 
+                        aria-label='Reintentar' 
+                        className='px-4 py-2 mt-2 rounded-lg bg-green-400 text-white hover:bg-green-500 transition duration-200 cursor-pointer'>
+                            Reintentar
+                    </button>
                 </div>
             );
         }

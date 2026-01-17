@@ -17,7 +17,11 @@ function App() {
     <BrowserRouter>
       <Provider store={store}>
         <ErrorBoundary>
-          <Suspense fallback={<div style={{ color: 'green' }}>Cargando Tareas...</div>}>
+          <Suspense fallback={<main className='min-h-screen bg-gradient-to-r from-white to-blue-200 py-24 flex flex-col justify-center items-center'>
+              <h1 className='text-3xl sm:text-5 xl font-bold text-center font-mono text-green-400 text-shadow-lg'>
+                Cargando Tareas...
+              </h1>
+          </main>}>
         <Navbar />
             <Routes>
               <Route path='/login' element={<Login />} />

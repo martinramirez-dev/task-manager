@@ -47,8 +47,7 @@ const Task = React.memo(function Task({ task, toggle, remove, editT }) {
             </td>
             <td className="p-3">
                 <button onClick={() => remove(task.id)} className='px-4 py-1 rounded-sm text-white bg-red-400 hover:bg-red-500 transition duration-200 cursor-pointer'>-</button>
-            </td>
-            
+            </td>   
         </tr>
     );
 });

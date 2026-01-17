@@ -64,9 +64,6 @@ function DashBoard() {
         dispatch(editTask({ id: taskId, title: newName }));
     }, [dispatch]);
 
-    if(load) return <p style={{ color: 'green' }}>Cargando...</p>
-    if(error) return <p style={{ color: 'red' }}>{error}</p>
-
     return (
         <main className="bg-gradient-to-r from-white to-blue-200 py-24 flex flex-col justify-center items-center">
           <div className="bg-white px-6 py-6 rounded-sm shadow-xl text-gray-600">
@@ -98,7 +95,7 @@ function DashBoard() {
               </table>
 
               <ul className="block sm:hidden">
-                {tasks.map(t => (
+              {tasks.map(t => (
                 <Task 
                 key={t.id} 
                       task={t} 
