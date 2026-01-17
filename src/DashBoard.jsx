@@ -73,28 +73,42 @@ function DashBoard() {
             <h1 className="text-gray-600 font-bold mb-6 text-xl text-center">
               DashBoard
             </h1>
-            
-            <table className="table-fixed">
-                <thead>
-                    <tr>
-                        <th className="bg-blue-100 p-4">Task</th>
-                        <th className="bg-blue-100 p-4">Edit</th>
-                        <th className="bg-blue-100 p-4">Completed</th>
-                        <th className="bg-blue-100 p-4">Remove</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {tasks.map(t => (
+
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-300 hidden sm:block">
+                  <thead>
+                      <tr>
+                          <th className="bg-blue-100 p-4">Task</th>
+                          <th className="bg-blue-100 p-4">Edit</th>
+                          <th className="bg-blue-100 p-4">Completed</th>
+                          <th className="bg-blue-100 p-4">Remove</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      {tasks.map(t => (
                         <Task 
-                            key={t.id} 
-                            task={t} 
-                            toggle={handleToggle} 
-                            remove={handleRemove}
-                            editT={handleEdit}
-                        />
-                    ))}
-                </tbody>
-            </table>
+                        key={t.id} 
+                              task={t} 
+                              toggle={handleToggle} 
+                              remove={handleRemove}
+                              editT={handleEdit}
+                          />
+                        ))}
+                  </tbody>
+              </table>
+
+              <ul className="block sm:hidden">
+                {tasks.map(t => (
+                <Task 
+                key={t.id} 
+                      task={t} 
+                      toggle={handleToggle} 
+                      remove={handleRemove}
+                      editT={handleEdit}
+                  />
+                ))}
+              </ul>
+            </div>
           </div>
         </main>
     );

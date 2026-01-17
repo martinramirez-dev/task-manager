@@ -16,7 +16,7 @@ function Navbar() {
                 <div className='hidden sm:block'>
                     <Link className='text-white text-shadow-lg font-bold text-xl cursor-pointer'>TM</Link>
                 </div>
-                <div className='flex gap-2 sm:gap-4'>
+                <div className='flex gap-6 sm:gap-4'>
                     <Link to='/' className='text-white cursor-pointer hover:underline'>DashBoard</Link>
                     <Link to='/completed' className='text-white cursor-pointer hover:underline'>Completed</Link>
                     {token ? (
